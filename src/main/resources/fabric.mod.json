@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "testmod",
+  "version": "${version}",
+  "name": "TestMod",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/testmod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "twentyoneh.ru.testmod.client.TestmodDataGenerator"
+    ],
+    "client": [
+      "twentyoneh.ru.testmod.client.TestmodClient"
+    ],
+    "main": [
+      "twentyoneh.ru.testmod.Testmod"
+    ]
+  },
+  "mixins": [
+    "testmod.mixins.json",
+    {
+      "config": "testmod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
